@@ -110,7 +110,7 @@ export function Firefly({ roomId, periodMs, hue, audio }: Props) {
       </div>
       {peers === 0 && (
         <p className="firefly-solo">
-          Pulsing solo — open this room on another phone to sync the swarm.
+          Pulsing solo — tap Invite to bring another phone into the swarm.
         </p>
       )}
     </div>

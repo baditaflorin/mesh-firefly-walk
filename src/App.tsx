@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { Firefly } from "./features/firefly/Firefly";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -11,9 +11,6 @@ const STORAGE = {
   audio: `${appConfig.storagePrefix}:audio`,
 };
 
-function readString(key: string, fallback: string): string {
-  return localStorage.getItem(key) ?? fallback;
-}
 function readNumber(key: string, fallback: number): number {
   const raw = localStorage.getItem(key);
   if (raw === null) return fallback;
@@ -26,7 +23,7 @@ function readBool(key: string, fallback: boolean): boolean {
 }
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => readString(STORAGE.room, "default"));
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [periodMs, setPeriodMs] = useState(() => readNumber(STORAGE.period, 2000));
   const [hue, setHue] = useState(() => readNumber(STORAGE.hue, 48));
   const [audio, setAudio] = useState(() => readBool(STORAGE.audio, false));
